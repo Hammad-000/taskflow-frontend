@@ -2,13 +2,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
 import {
   FolderKanban,
   ListTodo,
   Users,
   CircleCheck,
 } from "lucide-react";
+
+import { Card, CardContent } from "@/components/ui/card";
 
 type DashboardStats = {
   totalProjects: number;
@@ -26,8 +27,9 @@ type RecentProject = {
 
 type DashboardResponse = {
   success: boolean;
-  stats: DashboardStats;
-  recentProjects: RecentProject[];
+  message?: string;
+  stats?: DashboardStats;
+  recentProjects?: RecentProject[];
 };
 
 const initialStats: DashboardStats = {
@@ -38,7 +40,7 @@ const initialStats: DashboardStats = {
 };
 
 export default function DashboardPage() {
-  const [stats, setStats] = useState(initialStats);
+  const [stats, setStats] = useState<DashboardStats>(initialStats);
   const [recentProjects, setRecentProjects] = useState<RecentProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -52,26 +54,44 @@ export default function DashboardPage() {
         const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
         if (!API_URL) {
-          throw new Error("API URL is missing in environment variables");
+          throw new Error("API URL is missing in environment variables.");
         }
 
-        const response = await fetch(`${API_URL}/api/dashboard`, {
-          method: "GET",
-          credentials: "include",
-        });
+        const response = await fetch(
+          `${API_URL}/api/dashboard`,
+          {
+            method: "GET",
+            credentials: "include",
+            headers: {
+              Accept: "application/json",
+            },
+          }
+        );
 
         const data: DashboardResponse = await response.json();
 
         if (!response.ok || !data.success) {
-          throw new Error("Failed to fetch dashboard data");
+          console.error("Dashboard API Status:", response.status);
+          console.error("Dashboard API Response:", data);
+
+          throw new Error(
+            data.message || "Failed to fetch dashboard data."
+          );
+        }
+
+        if (!data.stats) {
+          throw new Error("Dashboard statistics are missing.");
         }
 
         setStats(data.stats);
         setRecentProjects(data.recentProjects || []);
       } catch (err) {
         console.error("Dashboard error:", err);
+
         setError(
-          err instanceof Error ? err.message : "Something went wrong"
+          err instanceof Error
+            ? err.message
+            : "Something went wrong."
         );
       } finally {
         setLoading(false);
@@ -119,14 +139,23 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8 p-4 md:p-8">
+      {/* Dashboard Header */}
       <div>
         <h1 className="text-3xl font-bold tracking-tight">
           Dashboard
         </h1>
+
         <p className="mt-2 text-muted-foreground">
           Welcome back! Here is your workspace overview.
         </p>
       </div>
+
+      {/* Error Message */}
+      {error && (
+        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
+          <p className="text-sm text-destructive">{error}</p>
+        </div>
+      )}
 
       {/* Stats Cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -140,6 +169,7 @@ export default function DashboardPage() {
                   <p className="text-sm text-muted-foreground">
                     {stat.title}
                   </p>
+
                   <p className="mt-2 text-3xl font-bold">
                     {loading ? "..." : stat.value}
                   </p>
@@ -154,11 +184,11 @@ export default function DashboardPage() {
         })}
       </div>
 
-      {/* Recent Activity */}
+      {/* Recent Projects */}
       <Card>
         <CardContent className="p-6">
           <h2 className="text-lg font-semibold">
-            Recent Activity
+            Recent Projects
           </h2>
 
           {loading ? (
@@ -166,8 +196,8 @@ export default function DashboardPage() {
               Loading recent projects...
             </p>
           ) : error ? (
-            <p className="mt-4 text-sm text-destructive">
-              {error}
+            <p className="mt-4 text-sm text-muted-foreground">
+              Unable to load recent projects.
             </p>
           ) : recentProjects.length === 0 ? (
             <p className="mt-4 text-sm text-muted-foreground">
@@ -181,7 +211,10 @@ export default function DashboardPage() {
                   className="flex flex-col justify-between gap-2 rounded-lg border p-4 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <p className="font-medium">{project.name}</p>
+                    <p className="font-medium">
+                      {project.name}
+                    </p>
+
                     <p className="mt-1 text-xs text-muted-foreground">
                       Created on{" "}
                       {new Date(project.createdAt).toLocaleDateString()}
