@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -10,6 +11,7 @@ import {
   Settings,
   Plus,
   Command,
+  ShieldCheck,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -25,15 +27,62 @@ import {
   SidebarMenuItem,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
+
 import LogoutButton from "@/components/layout/logout-button";
 import { Button } from "@/components/ui/button";
 
+type User = {
+  name: string;
+  email: string;
+  role: string;
+};
+
+export function AppSidebar() {
+  const pathname = usePathname();
+
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_API_URL}/api/auth/me`,
+          {
+            credentials: "include",
+          }
+        );
+
+        if (!res.ok) return;
+
+        const data = await res.json();
+
+        if (data.user) {
+          setUser(data.user);
+        }
+      } catch (error) {
+        console.error("User fetch error:", error);
+      }
+    };
+
+    fetchUser();
+  }, []);
+
 const mainLinks = [
-  {
-    title: "Dashboard",
-    url: "/dashboard",
-    icon: LayoutDashboard,
-  },
+  ...(user?.role === "admin"
+    ? [
+        {
+          title: "Admin Dashboard",
+          url: "/admin/dashboard",
+          icon: ShieldCheck,
+        },
+      ]
+    : [
+        {
+          title: "Dashboard",
+          url: "/dashboard",
+          icon: LayoutDashboard,
+        },
+      ]),
   {
     title: "Projects",
     url: "/dashboard/projects",
@@ -51,38 +100,9 @@ const mainLinks = [
   },
 ];
 
-export function AppSidebar() {
-  const pathname = usePathname();
-
-  const [user, setUser] = useState<{
-  name: string;
-  email: string;
-} | null>(null);
-
-useEffect(() => {
-  const fetchUser = async () => {
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/auth/me`,
-        {
-          credentials: "include",
-        }
-      );
-
-      if (!res.ok) return;
-
-      const data = await res.json();
-      setUser(data.user);
-    } catch (error) {
-      console.error("User fetch error:", error);
-    }
-  };
-
-  fetchUser();
-}, []);
-
   return (
     <Sidebar collapsible="icon" variant="sidebar">
+      {/* Header */}
       <SidebarHeader className="p-1">
         <SidebarMenu>
           <SidebarMenuItem>
@@ -108,6 +128,7 @@ useEffect(() => {
 
       <SidebarSeparator />
 
+      {/* Sidebar Content */}
       <SidebarContent className="px-2">
         <SidebarGroup>
           <div className="mb-2 flex items-center justify-between px-2">
@@ -130,6 +151,7 @@ useEffect(() => {
           <SidebarMenu>
             {mainLinks.map((item) => {
               const Icon = item.icon;
+
               const isActive =
                 item.url === "/dashboard"
                   ? pathname === "/dashboard"
@@ -153,6 +175,7 @@ useEffect(() => {
           </SidebarMenu>
         </SidebarGroup>
 
+        {/* General */}
         <SidebarGroup>
           <SidebarGroupLabel>GENERAL</SidebarGroupLabel>
 
@@ -175,36 +198,37 @@ useEffect(() => {
         </SidebarGroup>
       </SidebarContent>
 
-<SidebarFooter className="p-2">
-  <SidebarMenu>
-    <SidebarMenuItem>
-      <div className="flex items-center gap-1">
-        <SidebarMenuButton
-          size="lg"
-          tooltip={user?.name || "My Profile"}
-          render={<Link href="/dashboard/profile" />}
-          className="flex-1"
-        >
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-semibold">
-            {user?.name?.charAt(0).toUpperCase() || "U"}
-          </div>
+      {/* Footer */}
+      <SidebarFooter className="p-2">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <div className="flex items-center gap-1">
+              <SidebarMenuButton
+                size="lg"
+                tooltip={user?.name || "My Profile"}
+                render={<Link href="/dashboard/profile" />}
+                className="flex-1"
+              >
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted font-semibold">
+                  {user?.name?.charAt(0).toUpperCase() || "U"}
+                </div>
 
-          <div className="grid flex-1 text-left text-sm leading-tight">
-            <span className="truncate font-semibold">
-              {user?.name || "Loading..."}
-            </span>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-semibold">
+                    {user?.name || "Loading..."}
+                  </span>
 
-            <span className="truncate text-xs text-muted-foreground">
-              {user?.email || "Loading email..."}
-            </span>
-          </div>
-        </SidebarMenuButton>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {user?.email || "Loading email..."}
+                  </span>
+                </div>
+              </SidebarMenuButton>
 
-        <LogoutButton />
-      </div>
-    </SidebarMenuItem>
-  </SidebarMenu>
-</SidebarFooter>
+              <LogoutButton />
+            </div>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
