@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   FolderKanban,
   ListTodo,
@@ -32,6 +33,14 @@ type DashboardResponse = {
   recentProjects?: RecentProject[];
 };
 
+type AuthResponse = {
+  success: boolean;
+  user?: {
+    role: string;
+  };
+  message?: string;
+};
+
 const initialStats: DashboardStats = {
   totalProjects: 0,
   totalTasks: 0,
@@ -40,6 +49,8 @@ const initialStats: DashboardStats = {
 };
 
 export default function DashboardPage() {
+  const router = useRouter();
+
   const [stats, setStats] = useState<DashboardStats>(initialStats);
   const [recentProjects, setRecentProjects] = useState<RecentProject[]>([]);
   const [loading, setLoading] = useState(true);
@@ -57,8 +68,8 @@ export default function DashboardPage() {
           throw new Error("API URL is missing in environment variables.");
         }
 
-        const response = await fetch(
-          `${API_URL}/api/dashboard`,
+        const authResponse = await fetch(
+          `${API_URL}/api/auth/me`,
           {
             method: "GET",
             credentials: "include",
@@ -67,6 +78,27 @@ export default function DashboardPage() {
             },
           }
         );
+
+        const authData: AuthResponse = await authResponse.json();
+
+        if (!authResponse.ok || !authData.success || !authData.user) {
+          router.replace("/login");
+          return;
+        }
+
+        
+        if (authData.user.role === "admin") {
+          router.replace("/admin/dashboard");
+          return;
+        }
+
+        const response = await fetch(`${API_URL}/api/dashboard`, {
+          method: "GET",
+          credentials: "include",
+          headers: {
+            Accept: "application/json",
+          },
+        });
 
         const data: DashboardResponse = await response.json();
 
@@ -99,7 +131,7 @@ export default function DashboardPage() {
     };
 
     fetchDashboard();
-  }, []);
+  }, [router]);
 
   const statsCards = [
     {
@@ -139,7 +171,6 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8 p-4 md:p-8">
-      {/* Dashboard Header */}
       <div>
         <h1 className="text-3xl font-bold tracking-tight">
           Dashboard
@@ -150,14 +181,12 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      {/* Error Message */}
       {error && (
         <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
           <p className="text-sm text-destructive">{error}</p>
         </div>
       )}
 
-      {/* Stats Cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {statsCards.map((stat) => {
           const Icon = stat.icon;
@@ -184,7 +213,6 @@ export default function DashboardPage() {
         })}
       </div>
 
-      {/* Recent Projects */}
       <Card>
         <CardContent className="p-6">
           <h2 className="text-lg font-semibold">
@@ -211,9 +239,7 @@ export default function DashboardPage() {
                   className="flex flex-col justify-between gap-2 rounded-lg border p-4 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <p className="font-medium">
-                      {project.name}
-                    </p>
+                    <p className="font-medium">{project.name}</p>
 
                     <p className="mt-1 text-xs text-muted-foreground">
                       Created on{" "}
