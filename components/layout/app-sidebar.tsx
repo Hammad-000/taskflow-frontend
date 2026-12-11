@@ -134,18 +134,7 @@ const mainLinks = [
           <div className="mb-2 flex items-center justify-between px-2">
             <SidebarGroupLabel>WORKSPACE</SidebarGroupLabel>
 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-7 shrink-0"
-              aria-label="Create project"
-              title="Create project"
-              onClick={() =>
-                window.alert("Create Project feature coming soon!")
-              }
-            >
-              <Plus className="size-4" />
-            </Button>
+         
           </div>
 
           <SidebarMenu>
