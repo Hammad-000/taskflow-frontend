@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskFlow – Project Management SaaS
 
-## Getting Started
+TaskFlow is a modern project management application designed to help teams organize projects, manage tasks, track progress, and collaborate efficiently through a clean and intuitive dashboard.
 
-First, run the development server:
+## 🚀 Live Demo
+
+**Frontend:** https://taskflow-jet-nu.vercel.app/
+
+## ✨ Features
+
+- **Dashboard:** Overview of projects, tasks, team members, and completed work.
+- **Project Management:** Create, organize, and manage projects.
+- **Task Management:** Track tasks and manage their status and priorities.
+- **Team Management:** Manage team members and collaboration.
+- **Admin Dashboard:** Monitor users, projects, tasks, and platform activity.
+- **Authentication:** Secure login and registration.
+- **Responsive UI:** Designed for desktop, tablet, and mobile screens.
+- **Dark/Light Theme:** Theme customization for a better user experience.
+- **Custom 404 Page:** User-friendly page for invalid URLs.
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide Icons
+
+**Backend**
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- Mongoose
+- JWT Authentication
+
+## 📁 Project Structure
+
+```text
+taskflow/
+├── app/
+├── components/
+│   ├── layout/
+│   └── ui/
+├── hooks/
+├── lib/
+├── public/
+├── types/
+├── .env.example
+├── package.json
+└── README.md
+```
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Hammad-000/taskflow.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd taskflow
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
+Replace the URL with your deployed backend API URL when using production.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔗 Backend Repository
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+[TaskFlow Backend](https://github.com/Hammad-000/taskflow-backend)
 
-## Learn More
+## 🌐 Deployment
 
-To learn more about Next.js, take a look at the following resources:
+The frontend is deployed on **Vercel**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Live URL: https://taskflow-jet-nu.vercel.app/
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👨‍💻 Developer
 
-## Deploy on Vercel
+**Hammad Ahmed**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- GitHub: https://github.com/Hammad-000
+- Portfolio: https://hammad-nine.vercel.app/
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+If you find this project useful, consider giving it a ⭐ on GitHub.
+
+**Built with ❤️ using Next.js and TypeScript.**
