@@ -17,6 +17,18 @@ TaskFlow is a modern project management application designed to help teams organ
 - **Responsive UI:** Designed for desktop, tablet, and mobile screens.
 - **Dark/Light Theme:** Theme customization for a better user experience.
 - **Custom 404 Page:** User-friendly page for invalid URLs.
+- **Reusable Components:** Consistent and reusable UI components across the application.
+
+## 🎨 UI & Design
+
+TaskFlow uses modern UI technologies to deliver a clean, responsive, and consistent user experience.
+
+- **shadcn/ui:** Reusable and customizable UI components.
+- **Base UI:** Accessible component primitives.
+- **Lucide Icons:** Clean and consistent iconography.
+- **Tailwind CSS:** Utility-first styling.
+- **Responsive Layout:** Adaptive dashboard and sidebar navigation.
+- **Theme Support:** Dark and light mode.
 
 ## 🛠️ Tech Stack
 
@@ -26,7 +38,9 @@ TaskFlow is a modern project management application designed to help teams organ
 - TypeScript
 - Tailwind CSS
 - shadcn/ui
+- Base UI
 - Lucide Icons
+- next-themes
 
 **Backend**
 - Node.js
@@ -35,6 +49,7 @@ TaskFlow is a modern project management application designed to help teams organ
 - MongoDB
 - Mongoose
 - JWT Authentication
+- Zod
 
 ## 📁 Project Structure
 
@@ -99,7 +114,7 @@ Open http://localhost:3000 in your browser.
 
 The frontend is deployed on **Vercel**.
 
-Live URL: https://taskflow-jet-nu.vercel.app/
+**Live URL:** https://taskflow-jet-nu.vercel.app/
 
 ## 👨‍💻 Developer
 
@@ -112,4 +127,4 @@ Live URL: https://taskflow-jet-nu.vercel.app/
 
 If you find this project useful, consider giving it a ⭐ on GitHub.
 
-**Built with ❤️ using Next.js and TypeScript.**
+**Built with ❤️ using Next.js, TypeScript, and shadcn/ui.**
