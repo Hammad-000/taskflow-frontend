@@ -8,30 +8,36 @@ export default function LogoutButton() {
     const router = useRouter();
     const [loading, setLoading] = useState(false);
 
-    const handleLogout = async () => {
-        setLoading(true);
+   const handleLogout = async () => {
+    setLoading(true);
 
-        try {
-            const response = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/auth/logout`,
-                {
-                    method: "POST",
-                    credentials: "include",
-                }
-            );
-
-            if (!response.ok) {
-                throw new Error("Logout failed");
+    try {
+        const response = await fetch(
+            `${process.env.NEXT_PUBLIC_API_URL}/api/auth/logout`,
+            {
+                method: "POST",
+                credentials: "include",
             }
+        );
 
-            router.replace("/login");
-            router.refresh();
-        } catch {
-            alert("Logout failed. Please check the console.");
-        } finally {
-            setLoading(false);
+        const data = await response.json().catch(() => null);
+
+        console.log("Logout status:", response.status);
+        console.log("Logout response:", data);
+
+        if (!response.ok) {
+            throw new Error(data?.message || "Logout failed");
         }
-    };
+
+        router.replace("/login");
+        router.refresh();
+    } catch (error) {
+        console.error("Logout error:", error);
+        alert("Logout failed. Please check the console");
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <button
