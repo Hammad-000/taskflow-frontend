@@ -27,7 +27,7 @@ export default function LogoutButton() {
             router.replace("/login");
             router.refresh();
         } catch {
-            alert("Logout nahi ho saka. Dobara try karo.");
+            alert("Logout failed. Please check the console.");
         } finally {
             setLoading(false);
         }
